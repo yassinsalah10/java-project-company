@@ -1,0 +1,48 @@
+package com.mycompany.companysystem;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
+public abstract class Employee extends Person {
+    protected int employeeId;
+    protected Department department;
+    private List<Project> projects = new ArrayList<>(); // Added for project tracking
+
+    // Assuming you kept the 'phone' as 'int' from the Person class
+    public Employee(int employeeId, String name,
+                    String address, int phone, Department department) {
+        super(name, address, phone);
+        this.employeeId = employeeId;
+        this.department = department;
+    }
+
+    // Abstract method: forces subclasses to define how pay is calculated
+    public abstract double calculateSalary();
+
+    // New: Method to assign an employee to a project
+    public void assignProject(Project p) {
+        if (p != null && !this.projects.contains(p)) {
+            this.projects.add(p);
+            p.addEmployee(this);
+            System.out.println(this.name + " (ID: " + employeeId + ") assigned to project: " + p.getTitle());
+        }
+    }
+
+    public int getEmployeeId() { return employeeId; }
+
+    public Department getDepartment() { return department; }
+
+    public List<Project> getProjects() { return projects; }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + employeeId + " | " + super.toString() + 
+               " | Dept: " + (department != null ? department.getName() : "N/A") +
+               " | Projects: " + projects;
+    }
+}
